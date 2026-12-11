@@ -1,0 +1,26 @@
+name: Borrar Pases Pendientes
+
+on:
+  schedule:
+    # Se ejecuta cada hora (minuto 0 de cada hora)
+    - cron: '0 * * * *'
+
+jobs:
+  borrar-pases:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout del repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Instalar dependencias
+        run: npm install firebase-admin
+
+      - name: Ejecutar script de limpieza
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: node borrar-pases.js
